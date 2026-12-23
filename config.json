@@ -1,0 +1,17 @@
+{
+  "auto_send": false,
+  "max_searches_per_day": 8,
+  "max_emails_per_day": 20,
+  "max_age_days": 5,
+  "experience_years": {"india": {"min": 2, "max": 4}, "japan": {"min": 0, "max": 4}},
+  "min_salary": {"india": 500000, "japan": 6000000},
+  "max_salary": {"india": 1200000, "japan": null},
+  "india_cities": ["Pune", "Nagpur", "Mumbai", "Hyderabad", "Bangalore", "Noida", "Goa", "Chennai", "Gurgaon"],
+  "auto_send_when_salary_missing": true,
+  "auto_send_when_experience_missing": true,
+  "japan_salary_must_be_stated": true,
+  "seconds_between_emails": 90,
+  "days_before_emailing_same_address_again": 30,
+  "approx_exchange_rates": {"USD_INR": 85, "USD_JPY": 150},
+  "dashboard_port": 8765
+}

@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Job Hunter</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/js/main.js"></script>
+</head>
+<body>
+
+<!-- Icons. Used as <svg class="icon"><use href="#i-search"/></svg> -->
+<svg hidden>
+  <symbol id="i-jobs" viewBox="0 0 24 24"><path d="M21 13.3A23.9 23.9 0 0112 15c-3.2 0-6.2-.6-9-1.7M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2M12 12h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 7V3m8 4V3M7 11h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0zM3 12h18M12 3c2 2.5 3 5.500 3 9s-1 6.500-3 9c-2-2.500-3-5.500-3-9s1-6.500 3-9z"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h9m4 0h3M4 17h3m4 0h9M15 5v4M9 15v4"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M15 16l4-4-4-4M19 12H9M12 20H6a2 2 0 01-2-2V6a2 2 0 012-2h6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+</svg>
+
+<!-- Top bar, only on a phone -->
+<header class="bar">
+  <button id="menu" class="icon-button" aria-label="Open menu" aria-expanded="false"><svg class="icon"><use href="#i-menu"/></svg></button>
+  <span class="logo small"><svg class="icon"><use href="#i-jobs"/></svg></span>
+  <strong>Job Hunter</strong>
+  <span class="tag" id="bar-auto"></span>
+</header>
+<div id="shade"></div>
+<div id="progress" role="progressbar" aria-label="Loading" hidden></div>
+
+<!-- ==================== Sidebar (js/status.js) ==================== -->
+<aside>
+  <div class="brand">
+    <span class="logo"><svg class="icon"><use href="#i-jobs"/></svg></span>
+    <div><strong>Job Hunter</strong><small>India and Japan</small></div>
+    <button id="close-menu" class="icon-button" aria-label="Close menu"><svg class="icon"><use href="#i-close"/></svg></button>
+  </div>
+  <nav aria-label="Pages">
+    <a href="/"><svg class="icon"><use href="#i-jobs"/></svg>Jobs <span id="nav-jobs" class="count"></span></a>
+    <a href="/history"><svg class="icon"><use href="#i-calendar"/></svg>Applied history</a>
+    <a href="/sources"><svg class="icon"><use href="#i-globe"/></svg>Sources <span id="nav-sources" class="count"></span></a>
+    <a href="/settings"><svg class="icon"><use href="#i-settings"/></svg>Settings</a>
+  </nav>
+  <div class="widget">
+    <div class="spread">
+      <b><i class="dot" id="side-dot"></i>Auto-apply</b>
+      <button class="switch" role="switch" data-setting="auto_send" aria-label="Automatic applying"></button>
+    </div>
+    <p id="side-text"></p>
+    <div class="spread limit"><span>Google searches today</span><b id="side-used"></b></div>
+    <div class="meter"><div data-meter></div></div>
+  </div>
+  <button id="logout"><svg class="icon"><use href="#i-logout"/></svg>Log out</button>
+</aside>
+
+<main>
+  <div id="problems" class="warn" hidden><strong>Still to set up</strong><ul></ul></div>
+
+  <!-- ==================== Jobs (js/jobs.js) ==================== -->
+  <div id="jobs" hidden>
+    <div class="page-head">
+      <div>
+        <h1>Jobs <span class="tag good"><i class="dot live"></i><span id="last-search"></span></span></h1>
+        <p class="sub">Jobs that fit your rules, newest first. Tap a job to see the details and apply.</p>
+      </div>
+      <button class="main" data-scan><svg class="icon"><use href="#i-search"/></svg><span>Run search now</span></button>
+    </div>
+
+    <div class="numbers">
+      <div class="card"><p>Total found</p><div class="spread"><b id="n-total"></b><span class="tag good" id="n-today"></span></div></div>
+      <div class="card"><p>Ready to apply</p><div class="spread"><b id="n-ready" class="blue"></b></div></div>
+      <div class="card"><p>Applied</p><div class="spread"><b id="n-applied" class="green"></b><span class="sub" id="n-day"></span></div></div>
+      <div class="card"><p>Needs review</p><div class="spread"><b id="n-review" class="amber"></b></div></div>
+    </div>
+
+    <div class="card filter-card">
+      <div class="filter-row">
+        <div id="country" class="seg" role="group" aria-label="Country">
+          <button value="">All</button>
+          <button value="india"><i class="flag india"></i>India</button>
+          <button value="japan"><i class="flag japan"></i>Japan</button>
+        </div>
+        <select name="state" aria-label="State"></select>
+        <select name="city" aria-label="City"></select>
+        <!-- "own" replaces this list with the two boxes below it -->
+        <select id="salary" aria-label="Salary">
+          <option value="all">Salary: All</option>
+          <option value="3" data-amount>3 or more</option>
+          <option value="4" data-amount>4 or more</option>
+          <option value="5" data-amount>5 or more</option>
+          <option value="6" data-amount>6 or more</option>
+          <option value="7" data-amount>7 or more</option>
+          <option value="8" data-amount>8 or more</option>
+          <option value="10" data-amount>10 or more</option>
+          <option value="12" data-amount>12 or more</option>
+          <option value="own">Enter min and max</option>
+          <option value="none">No salary given</option>
+        </select>
+        <div class="range" role="group" aria-label="Salary">
+          <b>Salary</b>
+          <input name="salary_min" type="number" inputmode="decimal" min="0" step="any" placeholder="Min" aria-label="Lowest salary">
+          <span>to</span>
+          <input name="salary_max" type="number" inputmode="decimal" min="0" step="any" placeholder="Max" aria-label="Highest salary">
+          <span id="unit"></span>
+          <button id="list" class="icon-button" aria-label="Back to the salary list"><svg class="icon"><use href="#i-close"/></svg></button>
+        </div>
+        <select name="exp" aria-label="Experience">
+          <option value="all">Exp: All</option>
+          <option value="1">1 year</option>
+          <option value="2">2 years</option>
+          <option value="3">3 years</option>
+          <option value="4">4 years</option>
+          <option value="5">5 years</option>
+          <option value="none">No experience given</option>
+        </select>
+      </div>
+      <p id="range-hint" class="sub" role="alert"></p>
+      <p id="units" class="sub" hidden>Salary is in LPA for India and in million yen for Japan.</p>
+      <p id="missing" class="sub" hidden></p>
+      <div class="pill-row">
+        <div id="tabs" class="pills" role="group" aria-label="Job status">
+          <button value="all">All <span></span></button>
+          <button value="ready">Ready <span></span></button>
+          <button value="review">Check first <span></span></button>
+          <button value="applied">Applied <span></span></button>
+          <button value="email">With email <span></span></button>
+          <button value="no_email">No email <span></span></button>
+          <button value="rejected">Filtered out <span></span></button>
+        </div>
+        <button class="link" data-reset>Reset filters</button>
+      </div>
+    </div>
+
+    <div id="results" class="stack" data-wait="Loading jobs">
+      <p id="about-out" class="sub" hidden>These jobs did not pass your rules. The reason is on each card. The salary and experience filters are not used here.</p>
+      <p id="silent" class="sub" hidden><span></span></p>
+      <div id="job-list" class="stack"></div>
+      <div id="no-jobs" class="empty" hidden>
+        <span class="empty-icon"><svg class="icon"><use href="#i-search"/></svg></span>
+        <h3></h3>
+        <p></p>
+        <button data-reset class="dark">Reset filters</button>
+      </div>
+      <p id="job-foot" class="sub"></p>
+    </div>
+  </div>
+
+  <!-- ==================== Applied history (js/history.js) ==================== -->
+  <div id="history" hidden>
+    <div class="page-head"><div><h1>Applied history</h1><p class="sub">The jobs you applied to, day by day: by email or by their link.</p></div></div>
+    <div class="two-parts">
+      <section class="card calendar">
+        <div class="spread">
+          <h2 id="month-name"></h2>
+          <div>
+            <button id="month-before" class="icon-button" aria-label="Previous month"><svg class="icon"><use href="#i-left"/></svg></button>
+            <button id="month-after" class="icon-button" aria-label="Next month"><svg class="icon"><use href="#i-right"/></svg></button>
+          </div>
+        </div>
+        <table>
+          <thead><tr><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th><th>Sun</th></tr></thead>
+          <tbody id="days"></tbody>
+        </table>
+        <p class="sub"><i class="dot blue"></i>Days on which you applied</p>
+      </section>
+      <section class="card">
+        <div id="no-applied" class="empty plain" hidden>
+          <span class="empty-icon"><svg class="icon"><use href="#i-calendar"/></svg></span>
+          <h3>No applications in this month</h3>
+          <p>Jobs appear here when you send an application or open a posting.</p>
+        </div>
+        <div id="day" hidden>
+          <div class="spread day-head"><h2 id="day-name"></h2><span class="tag blue" id="day-count"></span></div>
+          <div id="show" class="seg" role="group" aria-label="Which jobs">
+            <button value="">All <span></span></button>
+            <button value="auto">Automatic <span></span></button>
+            <button value="you">By you <span></span></button>
+          </div>
+          <div id="day-jobs" class="stack" data-wait="Loading"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ==================== Sources (js/sources.js) ==================== -->
+  <div id="sources" hidden>
+    <div class="page-head">
+      <div><h1>Sources</h1><p id="running" class="sub"></p></div>
+      <button class="main" data-scan><svg class="icon"><use href="#i-search"/></svg><span>Run search now</span></button>
+    </div>
+    <div id="sites" class="grid-2" data-wait="Loading"></div>
+  </div>
+
+  <!-- ==================== Settings (js/settings.js) ==================== -->
+  <div id="settings" hidden>
+    <div class="page-head"><div><h1>Settings</h1><p class="sub">Automatic applying, its rules, daily limits, resumes and email formats.</p></div></div>
+
+    <section class="card">
+      <div class="spread top">
+        <div><h2>Automatic applying</h2><p class="sub">Jobs that meet every rule are emailed without waiting for you.</p></div>
+        <button class="switch" role="switch" data-setting="auto_send" aria-label="Automatic applying"></button>
+      </div>
+    </section>
+
+    <section class="card">
+      <details id="rules-box">
+      <summary>
+        <span class="spread top">
+          <span><h2>Rules for automatic emails</h2><span class="sub">A job is emailed by itself only when all of these are true. Jobs that break a rule go to Filtered out.</span></span>
+          <span class="button expand"><span class="closed">Show and edit</span><span class="opened">Hide</span><svg class="icon"><use href="#i-right"/></svg></span>
+        </span>
+        <span id="rules-short" class="row closed"></span>
+      </summary>
+      <form id="rules">
+        <div class="rules">
+        <div class="rule"><b>Salary in India</b><span class="pair">
+          <input type="number" name="india_min" min="0" step="any" required aria-label="Salary in India, lowest"> to
+          <input type="number" name="india_max" min="0" step="any" required aria-label="Salary in India, highest"> LPA</span></div>
+        <div class="rule"><b>Experience in India</b><span class="pair">
+          <input type="number" name="exp_min" min="0" step="1" required aria-label="Experience in India, lowest"> to
+          <input type="number" name="exp_max" min="0" step="1" required aria-label="Experience in India, highest"> years</span></div>
+        <div class="rule"><b>Salary in Japan</b><span class="pair">at least <input type="number" name="japan_min" min="0" step="any" required aria-label="Salary in Japan, at least"> M yen</span></div>
+        <div class="rule"><b>Experience in Japan</b><span class="pair">at most <input type="number" name="japan_exp_max" min="0" step="1" required aria-label="Experience in Japan, at most"> years</span></div>
+        <div class="rule"><b>Posted in the last</b><span class="pair"><input type="number" name="age" min="1" max="30" required aria-label="Posted in the last, days"> days</span></div>
+        <div class="rule"><b>Same address again after</b><span class="pair"><input type="number" name="again" min="1" max="365" required aria-label="Same address not emailed in the last, days"> days</span></div>
+        </div>
+        <div class="rule"><b>Cities in India, or remote</b><div class="row" id="cities"></div></div>
+        <div class="save"><button class="main">Save rules</button><p class="sub">A range fits when part of it is inside yours: a 10 to 15 LPA job fits 5 to 12. "4+ years" does not fit a maximum of 4.</p></div>
+      </form>
+
+      <h3>When the posting leaves something out</h3>
+      <div class="sub-settings">
+        <div class="spread">
+          <div><b>Email jobs with no salary given</b><p class="sub">When off, they wait in Check first.</p></div>
+          <button class="switch" role="switch" data-setting="auto_send_when_salary_missing" aria-label="Email jobs with no salary given"></button>
+        </div>
+        <div class="spread">
+          <div><b>Japan jobs must always give a salary</b><p class="sub">When on, the line above is only for India.</p></div>
+          <button class="switch" role="switch" data-setting="japan_salary_must_be_stated" aria-label="Japan jobs must always give a salary"></button>
+        </div>
+        <div class="spread">
+          <div><b>Email jobs with no experience given</b><p class="sub">Only when a salary is given and fits. When off, they wait in Check first.</p></div>
+          <button class="switch" role="switch" data-setting="auto_send_when_experience_missing" aria-label="Email jobs with no experience given"></button>
+        </div>
+      </div>
+      <p class="sub">A job that gives neither salary nor experience always waits for you.</p>
+
+      <h3>Always checked</h3>
+      <p class="sub">A job without an email address, or with an unclear city or date, is never emailed by itself. Jobs that break any other line go to Filtered out.</p>
+      <ul class="always">
+        <li>The posting gives an email address.</li>
+        <li>It is a developer or engineer job. Lead, manager, intern, data, testing, DevOps, mobile and front-end only jobs are left out.</li>
+        <li>It asks for Python. In India also for FastAPI or Flask. In Japan, a clear backend, full stack or Python title is enough.</li>
+        <li>A full stack title also needs React.</li>
+        <li>In Japan, the posting must say that a visa is offered, and that Japanese is not required or only basic Japanese is needed.</li>
+        <li>The country, city and posting date are clear, and the post is not from someone looking for work.</li>
+        <li>Caredose, MargMaker and GFI are never emailed.</li>
+      </ul>
+
+      <h3>Which jobs go first</h3>
+      <p class="sub">Jobs that give both salary and experience, then those with no salary, then those with no experience. In each group the newest go first, and Japan jobs outside the Tokyo area go last.</p>
+      </details>
+    </section>
+
+    <div class="limits">
+      <section class="card">
+        <div class="spread top">
+          <div><h2>Google searches per day</h2><p class="sub">Fewer than 8 are spread over the day. With 0, only the free sites are read.</p></div>
+          <span class="tag blue" id="used-searches"></span>
+        </div>
+        <form class="limit-form" data-limit="searches">
+          <input type="range" min="0" aria-label="Google searches per day">
+          <input type="number" min="0" required aria-label="Google searches per day">
+          <button class="main">Save limit</button>
+        </form>
+        <div id="month" data-wait="Asking SerpApi">
+          <div class="balance" hidden><p><b class="left-now"></b> searches left this month</p><div class="meter"><div></div></div><div class="spread sub"><span class="used-now"></span><span class="again"></span></div></div>
+          <p id="left" class="sub" hidden></p>
+        </div>
+      </section>
+      <section class="card">
+        <div class="spread top">
+          <div><h2>Daily email limit</h2><p class="sub">The most application emails in any 24 hours. Protects your Gmail account if something goes wrong.</p></div>
+          <span class="tag blue" id="used"></span>
+        </div>
+        <form class="limit-form" data-limit="emails">
+          <input type="range" min="0" aria-label="Daily email limit">
+          <input type="number" min="0" required aria-label="Daily email limit">
+          <button class="main">Save limit</button>
+        </form>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2>Resumes</h2><p class="sub">Attached by country. Always sent as a PDF.</p>
+      <div id="resumes" class="grid-2">
+        <div class="drop" data-wait="Saving" data-country="india">
+          <div><b><i class="flag india"></i>India resume</b><p class="sub"></p></div>
+          <div class="row"><label class="button">Replace PDF<input type="file" accept="application/pdf,.pdf"></label><a class="button quiet" href="/resume?country=india">Download current</a></div>
+        </div>
+        <div class="drop" data-wait="Saving" data-country="japan">
+          <div><b><i class="flag japan"></i>Japan resume</b><p class="sub"></p></div>
+          <div class="row"><label class="button">Replace PDF<input type="file" accept="application/pdf,.pdf"></label><a class="button quiet" href="/resume?country=japan">Download current</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Email formats</h2><p class="sub">One for each country and role.</p>
+      <div id="emails" class="grid-2">
+        <div class="email"><div><b>India, Python backend</b><p class="sub"></p></div><button value="india_backend">Edit</button></div>
+        <div class="email"><div><b>India, full stack</b><p class="sub"></p></div><button value="india_fullstack">Edit</button></div>
+        <div class="email"><div><b>Japan, Python backend</b><p class="sub"></p></div><button value="japan_backend">Edit</button></div>
+        <div class="email"><div><b>Japan, full stack</b><p class="sub"></p></div><button value="japan_fullstack">Edit</button></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- ==================== One job, opened from the right (js/common.js) ==================== -->
+<dialog id="drawer" autofocus tabindex="-1" aria-labelledby="d-title">
+  <header class="spread">
+    <div><p id="d-kind"></p><h2 id="d-title"></h2></div>
+    <button class="icon-button" data-close aria-label="Close"><svg class="icon"><use href="#i-close"/></svg></button>
+  </header>
+  <div class="dialog-body">
+    <dl id="d-facts"></dl>
+    <p id="d-note" class="warn"></p>
+    <p id="d-more" class="sub"></p>
+    <a id="d-link" class="button" target="_blank" rel="noopener noreferrer">Open full posting</a>
+    <div id="d-email">
+      <h3 id="d-email-title"></h3>
+      <div class="letter">
+        <div><p>To: <span id="d-to"></span></p><p>Subject: <b id="d-subject"></b></p></div>
+        <pre id="d-body"></pre>
+      </div>
+    </div>
+    <h3>Description</h3>
+    <pre id="d-text"></pre>
+  </div>
+  <footer>
+    <button id="d-undo">Not applied</button>
+    <button id="d-skip">Skip job</button>
+    <button id="d-send" class="main">Send application</button>
+  </footer>
+</dialog>
+
+<!-- ==================== Editing an email format (js/settings.js) ==================== -->
+<dialog id="editor" autofocus tabindex="-1" aria-labelledby="e-title">
+  <form>
+    <header class="spread">
+      <div><h2 id="e-title"></h2><p class="sub">Used from the next application.</p></div>
+      <button type="button" class="icon-button" data-close aria-label="Close"><svg class="icon"><use href="#i-close"/></svg></button>
+    </header>
+    <div class="dialog-body">
+      <p id="e-problem" class="warn" role="alert" hidden></p>
+      <label>Subject <input name="subject" maxlength="200" required></label>
+      <label>Email <textarea name="body" maxlength="10000" required></textarea></label>
+    </div>
+    <footer><button type="button" data-close>Cancel</button><button class="main">Save email</button></footer>
+  </form>
+</dialog>
+
+<div id="toast" role="status"></div>
+
+<!-- ==================== Pieces that JavaScript copies ==================== -->
+
+<template id="job-card">
+  <article class="card job">
+    <div class="job-main">
+      <div class="job-top"><button class="title"></button><span class="tag status"></span></div>
+      <div class="facts"><b class="company"></b><span class="place"><i class="flag"></i><span></span></span><span class="salary"></span><span class="exp"></span><span class="posted"></span><span class="source"></span></div>
+      <p class="preview">Preview only: open the post to check the experience</p>
+      <p class="reason"></p>
+      <p class="how"></p>
+    </div>
+    <div class="actions">
+      <a class="button posting" target="_blank" rel="noopener noreferrer">Open posting</a>
+      <button class="undo">Not applied</button>
+      <button class="skip" title="Moves it to Filtered out">Skip</button>
+      <button class="view">View details</button>
+      <button class="send main">Send application</button>
+    </div>
+  </article>
+</template>
+
+<template id="site-card">
+  <section class="card site">
+    <div class="spread top"><div><p class="kind"></p><h2></h2></div><button class="switch" role="switch"></button></div>
+    <p class="about"></p>
+    <div class="balance"><p><b class="left-now"></b> searches left this month</p><div class="meter"><div></div></div><div class="spread sub"><span class="used-now"></span><span class="again"></span></div></div>
+    <p class="error"></p>
+    <div class="spread foot"><span class="when"></span><span class="found"></span></div>
+  </section>
+</template>
+
+</body>
+</html>

@@ -1,0 +1,30 @@
+Subject: Application for Full Stack Developer - Aniket Wakalkar
+
+Dear Hiring Team,
+
+I am writing to express my interest in the Full Stack Developer position at your organization.
+
+I have 3+ years of experience in software development, working with Python, FastAPI, Flask, React.js, JavaScript, PostgreSQL, and REST API development.
+
+My experience includes developing backend services, building responsive frontend interfaces, designing database schemas, integrating APIs, and deploying applications using AWS and Docker.
+
+Some of my key project experiences include:
+
+- Developed full-stack application features using React.js, Python, and PostgreSQL.
+- Built scalable REST APIs and backend services using FastAPI and Flask.
+- Developed a customer support system with real-time ticket updates using WebSockets and API integrations.
+- Worked on multi-tenant applications, background jobs, database optimization, and third-party integrations.
+- Hands-on experience with AWS, Docker, CI/CD, and application deployment.
+
+I am currently looking for an opportunity where I can contribute my full-stack development skills, particularly in React.js and Python backend development.
+
+Please find my resume attached for your consideration. I would appreciate the opportunity to discuss my experience and suitability for the position.
+
+Thank you for your time.
+
+Best regards,
+Aniket Wakalkar
++91 7448208699
+aniketwakalkar23@gmail.com
+LinkedIn: https://in.linkedin.com/in/aniket-wakalkar-b8a418160
+GitHub: https://github.com/aniWakalkar

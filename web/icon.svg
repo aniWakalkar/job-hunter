@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- The tab icon: the logo of the sidebar, a briefcase on the main colour -->
+  <rect width="32" height="32" rx="8" fill="#4f46e5"/>
+  <g transform="translate(5.5 5.5) scale(.875)" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 13.3A23.9 23.9 0 0112 15c-3.2 0-6.2-.6-9-1.7M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2M12 12h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+  </g>
+</svg>

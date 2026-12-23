@@ -1,0 +1,29 @@
+Subject: Application for Python Backend Developer - Aniket Wakalkar
+
+Dear Hiring Team,
+
+I am writing to express my interest in the Python Backend Developer position at your organization.
+
+I have 3+ years of experience in software development, specializing in Python backend development using FastAPI and Flask, REST API development, PostgreSQL, and backend system architecture.
+
+In my previous and current roles, I have worked on developing scalable backend services, multi-tenant applications, background processing systems, database operations, and third-party API integrations.
+
+Some of my key project experiences include:
+
+- Developed the Python backend for a multi-tenant Command Control Center to manage multiple machines and their operations.
+- Built REST APIs and backend modules using Python, FastAPI, Flask, and PostgreSQL.
+- Developed real-time customer support functionality using WebSockets and API integrations.
+- Worked with AWS services, Docker, and CI/CD for application deployment and management.
+
+I am currently looking for an opportunity to contribute my Python backend development skills and grow further as a backend engineer.
+
+Please find my resume attached for your consideration. I would appreciate the opportunity to discuss my experience and suitability for the position.
+
+Thank you for your time.
+
+Best regards,
+Aniket Wakalkar
++91 7448208699
+aniketwakalkar23@gmail.com
+LinkedIn: https://in.linkedin.com/in/aniket-wakalkar-b8a418160
+GitHub: https://github.com/aniWakalkar

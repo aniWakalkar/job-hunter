@@ -1,0 +1,34 @@
+Subject: Application for Python Backend Developer - Aniket Wakalkar
+
+Dear Hiring Team,
+
+I am writing to express my interest in the Python Backend Developer position at your organization in Japan.
+
+I am a software developer with 3+ years of professional experience, specializing in Python backend development using FastAPI and Flask, REST API development, PostgreSQL, and backend system architecture.
+
+Throughout my professional experience, I have worked on developing scalable backend services, multi-tenant applications, background processing systems, database operations, and third-party API integrations.
+
+Some of my key technical experiences include:
+
+- Developed Python backend services and REST APIs using FastAPI and Flask.
+- Built a multi-tenant machine-management platform with automated patient notification functionality.
+- Developed backend modules, database schemas, and operations using PostgreSQL.
+- Worked on real-time application features using WebSockets and API integrations.
+- Hands-on experience with AWS, Docker, CI/CD, and Linux environments.
+
+I am currently based in India and am open to relocating to Japan for the right opportunity. I am comfortable working in English with international teams, and I am currently learning Japanese.
+
+I would require work visa sponsorship from the employer to work in Japan.
+
+Please find my resume attached for your consideration. I would appreciate the opportunity to discuss my experience and how I could contribute to your development team.
+
+Thank you for your time and consideration.
+
+Best regards,
+
+Aniket Wakalkar
+Nagpur, Maharashtra, India
++91 7448208699
+aniketwakalkar23@gmail.com
+LinkedIn: https://in.linkedin.com/in/aniket-wakalkar-b8a418160
+GitHub: https://github.com/aniWakalkar

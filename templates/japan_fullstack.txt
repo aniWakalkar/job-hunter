@@ -1,0 +1,36 @@
+Subject: Application for Full Stack Developer - Aniket Wakalkar
+
+Dear Hiring Team,
+
+I am writing to express my interest in the Full Stack Developer position at your organization in Japan.
+
+I am a Full Stack Developer with 3+ years of professional experience working with Python, FastAPI, Flask, React.js, JavaScript, PostgreSQL, and REST API development.
+
+My experience includes developing backend services, building responsive frontend interfaces, designing database schemas, integrating third-party APIs, and deploying applications using AWS and Docker.
+
+Some of my key technical experiences include:
+
+- Developed full-stack application features using React.js, Python, and PostgreSQL.
+- Built REST APIs and backend services using FastAPI and Flask.
+- Developed a customer support system with a React.js interface, Python REST APIs, and real-time updates using WebSockets.
+- Worked on multi-tenant applications, background processing, database optimization, and third-party integrations.
+- Hands-on experience with AWS, Docker, CI/CD, and application deployment.
+
+I am interested in contributing to a development team where I can utilize my frontend and backend development experience to build reliable and scalable applications.
+
+I am currently based in India and am open to relocating to Japan. I am comfortable communicating in English in an international work environment and am currently learning Japanese.
+
+I would require work visa sponsorship from the employer to work in Japan.
+
+Please find my resume attached for your consideration. I would welcome the opportunity to discuss my experience and potential contribution to your team.
+
+Thank you for your time and consideration.
+
+Best regards,
+
+Aniket Wakalkar
+Nagpur, Maharashtra, India
++91 7448208699
+aniketwakalkar23@gmail.com
+LinkedIn: https://in.linkedin.com/in/aniket-wakalkar-b8a418160
+GitHub: https://github.com/aniWakalkar

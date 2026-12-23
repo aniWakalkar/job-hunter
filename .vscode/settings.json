@@ -1,0 +1,12 @@
+{
+    "gitExtension.profiles": {
+        "Normal": [
+            "git add .",
+            "git commit -m \"update\"",
+            "git push"
+        ],
+        "Push on Current branch": [
+            "git push origin {branch}"
+        ]
+    }
+}
