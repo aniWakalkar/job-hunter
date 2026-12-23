@@ -1,5 +1,7 @@
 # Job Hunter
 
+live url : https://16-178-115-157.sslip.io/
+
 Finds Python backend, full stack and software engineer jobs in India and Japan, shows them in a tracker for phone and computer, and can apply by
 email. Needs only Python 3.12 or newer, no packages.
 
